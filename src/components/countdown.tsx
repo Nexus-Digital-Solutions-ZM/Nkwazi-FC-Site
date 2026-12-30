@@ -23,10 +23,10 @@ export function Countdown({ to }: { to: string }) {
   ];
 
   return (
-    <div role="timer" aria-label="Time to kick-off" className="flex gap-5 md:gap-7">
+    <div role="timer" aria-label="Time to kick-off" className="grid max-w-[22rem] grid-cols-4 divide-x divide-white/20 rounded-2xl border-b-4 border-leaf bg-navy text-center">
       {units.map(({ label, value }) => (
-        <div key={label}>
-          <span className="poster tabular block min-w-[1.3em] text-4xl md:text-5xl">
+        <div key={label} className="py-3">
+          <span className="poster tabular block text-3xl min-[360px]:text-4xl md:text-5xl">
             {value === null ? "--" : String(value).padStart(2, "0")}
           </span>
           <span className="mt-1 block text-sm text-white/80">{label}</span>

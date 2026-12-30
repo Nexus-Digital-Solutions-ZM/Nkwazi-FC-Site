@@ -2,23 +2,27 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Suspense, useState } from "react";
+import { Suspense } from "react";
 
 const LINKS = [
+  { href: "/", label: "Home" },
   { href: "/matches", label: "Matches" },
-  { href: "/news", label: "News" },
+  { href: "/table", label: "Table" },
   { href: "/team", label: "Team" },
+  { href: "/news", label: "News" },
   { href: "/club", label: "Club" },
 ];
+const CLUB_LINK = LINKS.slice(5);
+const TAB_LINKS = LINKS.slice(0, 5);
 
-type LinkListProps = { path?: string; onFollow?: () => void; className: string };
+type LinkListProps = { links: typeof LINKS; path?: string; className: string };
 
-function LinkList({ path, onFollow, className }: LinkListProps) {
-  return LINKS.map(({ href, label }) => {
+function LinkList({ links, path, className }: LinkListProps) {
+  return links.map(({ href, label }) => {
     const current = path === href || path?.startsWith(`${href}/`);
     return (
       <li key={href}>
-        <Link href={href} onClick={onFollow} aria-current={current ? "page" : undefined} className={className}>
+        <Link href={href} aria-current={current ? "page" : undefined} className={className}>
           {label}
         </Link>
       </li>
@@ -39,33 +43,28 @@ function Links(props: Omit<LinkListProps, "path">) {
   );
 }
 
-export function SiteNav() {
-  const [open, setOpen] = useState(false);
-  const close = () => setOpen(false);
+const PILL = "poster block rounded-full py-2 transition-colors hover:bg-mist aria-[current=page]:bg-royal aria-[current=page]:text-white";
 
+/** In the header: every section on wide screens, and on phones the one the bottom bar leaves out. */
+export function SiteNav() {
   return (
-    <nav aria-label="Main" onKeyDown={(event) => event.key === "Escape" && close()}>
-      <ul className="hidden items-center gap-8 md:flex">
-        <Links className="poster border-b-4 border-transparent py-2 text-xl hover:border-sky aria-[current=page]:border-leaf" />
+    <nav aria-label="Main">
+      <ul className="hidden items-center gap-1 md:flex lg:gap-2">
+        <Links links={LINKS} className={`${PILL} px-2.5 text-lg lg:px-4 lg:text-xl`} />
       </ul>
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-controls="mobile-menu"
-        onClick={() => setOpen(!open)}
-        className="poster min-h-12 px-2 text-xl md:hidden"
-      >
-        {open ? "Close" : "Menu"}
-      </button>
-      <ul
-        id="mobile-menu"
-        hidden={!open}
-        className="absolute inset-x-0 top-full border-t border-line bg-white px-5 pb-6 pt-2 shadow-lg md:hidden"
-      >
-        <Links
-          onFollow={close}
-          className="poster block border-b border-line py-4 text-3xl aria-[current=page]:text-leaf"
-        />
+      <ul className="md:hidden">
+        <Links links={CLUB_LINK} className={`${PILL} border-2 border-royal px-5 text-lg`} />
+      </ul>
+    </nav>
+  );
+}
+
+/** Phones: the main sections stay within reach of a thumb. */
+export function TabBar() {
+  return (
+    <nav aria-label="Sections" className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] text-royal md:hidden">
+      <ul className="grid grid-cols-5 gap-1 px-1 py-2">
+        <Links links={TAB_LINKS} className={`${PILL} grid min-h-11 place-items-center whitespace-nowrap text-[clamp(0.7rem,3.5vw,1rem)]`} />
       </ul>
     </nav>
   );

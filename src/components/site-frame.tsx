@@ -7,7 +7,7 @@ import { CLUB, CONTACT, SOCIAL } from "@/content/club";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-white text-royal">
+    <header className="sticky top-0 z-40 border-b border-line bg-white/90 text-royal shadow-sm backdrop-blur-md">
       <div className="shell flex h-18 items-center justify-between">
         <Link href="/" className="flex items-center gap-3">
           <Crest preload className="h-14 w-auto" />
@@ -21,14 +21,24 @@ export function SiteHeader() {
   );
 }
 
-const FOOTER_LINKS = [
-  { href: "/matches", label: "Matches and results" },
-  { href: "/matches#table", label: "League table" },
-  { href: "/news", label: "News" },
-  { href: "/team", label: "Men’s team" },
-  { href: "/team/queens", label: "Nkwazi Queens" },
-  { href: "/team/academy", label: "Academy" },
-  { href: "/club", label: "The club" },
+const FOOTER_GROUPS = [
+  {
+    title: "The season",
+    links: [
+      { href: "/matches", label: "Matches and results" },
+      { href: "/table", label: "League table" },
+      { href: "/news", label: "News" },
+    ],
+  },
+  {
+    title: "Teams",
+    links: [
+      { href: "/team", label: "Men’s team" },
+      { href: "/team/queens", label: "Nkwazi Queens" },
+      { href: "/team/academy", label: "Academy" },
+    ],
+  },
+  { title: "Nkwazi", links: [{ href: "/club", label: "The club" }] },
 ];
 
 export function SiteFooter() {
@@ -49,7 +59,7 @@ export function SiteFooter() {
         sizes="(min-width: 768px) 560px, 380px"
         className="absolute -right-16 top-0 -z-10 w-96 opacity-15 md:right-0 md:w-140"
       />
-      <div className="shell grid gap-10 py-14 md:grid-cols-[1fr_auto] md:gap-24 md:pr-[38%]">
+      <div className="shell grid gap-10 py-14 md:py-20 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
         <div>
           <Crest className="h-24 w-auto" />
           <p className="poster mt-5 text-3xl">{CLUB.name}</p>
@@ -68,16 +78,21 @@ export function SiteFooter() {
             </ul>
           )}
         </div>
-        <nav aria-label="Footer">
-          <ul className="space-y-1">
-            {FOOTER_LINKS.map(({ href, label }) => (
-              <li key={href}>
-                <Link href={href} className="inline-block py-1.5 font-semibold hover:underline hover:underline-offset-4">
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <nav aria-label="Footer" className="grid content-start gap-8 border-t border-white/20 pt-8 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:border-0 lg:pt-0">
+          {FOOTER_GROUPS.map(({ title, links }) => (
+            <div key={title}>
+              <h2 className="mb-2 text-sm font-semibold text-white/70">{title}</h2>
+              <ul>
+                {links.map(({ href, label }) => (
+                  <li key={href}>
+                    <Link href={href} className="inline-flex min-h-11 items-center font-semibold underline-offset-4 hover:underline">
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </nav>
       </div>
       <div className="border-t border-white/20">

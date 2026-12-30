@@ -7,7 +7,7 @@ import { GROUP_IDS, groupHref, playerHref, playersOf, staffHref, staffOf, TEAM_I
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    ...["", "/matches", "/news", "/team", "/team/queens", "/team/academy", "/club"].map((path) => ({ url: `${SITE_URL}${path}` })),
+    ...["", "/matches", "/table", "/news", "/team", "/team/queens", "/team/academy", "/club"].map((path) => ({ url: `${SITE_URL}${path}` })),
     ...NEWS.map(({ slug, date }) => ({ url: `${SITE_URL}/news/${slug}`, lastModified: date })),
     ...MATCHES.map(({ id }) => ({ url: `${SITE_URL}/matches/${id}` })),
     ...GROUP_IDS.map((group) => ({ url: `${SITE_URL}${groupHref(group, "staff")}` })),

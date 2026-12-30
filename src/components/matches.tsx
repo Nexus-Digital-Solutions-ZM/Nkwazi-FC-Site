@@ -14,7 +14,7 @@ const OUTCOMES: Record<Outcome, { word: string; className: string }> = {
 export function OutcomeBadge({ result }: { result: Outcome }) {
   const { word, className } = OUTCOMES[result];
   return (
-    <span className={`poster inline-grid size-8 shrink-0 place-items-center text-base ${className}`}>
+    <span className={`poster inline-grid size-8 shrink-0 place-items-center rounded-full text-base ${className}`}>
       <span aria-hidden>{result}</span>
       <span className="sr-only">{word}</span>
     </span>
@@ -28,8 +28,8 @@ export function MatchRow({ match }: { match: Match }) {
   const result = outcome(match);
 
   return (
-    <li className="border-b border-line">
-      <Link href={`/matches/${match.id}`} className="group flex items-center gap-4 py-4 hover:bg-mist md:gap-6 md:px-3">
+    <li>
+      <Link href={`/matches/${match.id}`} className="group flex items-center gap-4 px-3 py-4 transition-colors hover:bg-mist focus-visible:-outline-offset-3 active:bg-mist md:gap-6 md:px-5">
         <span className="w-14 shrink-0 text-center text-royal">
           <span className="block text-sm font-semibold text-quiet">{weekday(date)}</span>
           <span className="poster tabular block text-3xl">{dayNumber(date)}</span>
@@ -61,7 +61,7 @@ export function MatchRow({ match }: { match: Match }) {
 
 export function MatchList({ matches }: { matches: Match[] }) {
   return (
-    <ul className="border-t-4 border-royal">
+    <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">
       {matches.map((match) => (
         <MatchRow key={match.id} match={match} />
       ))}
@@ -73,11 +73,12 @@ export function LeagueTable() {
   const wide = "hidden sm:table-cell";
   const cell = "tabular px-1.5 py-2.5 text-right sm:px-2.5";
   return (
+    <div className="rounded-2xl border border-line bg-white px-2 pb-2 pt-4 sm:px-4">
     <table className="w-full">
       <caption className="pb-3 text-left text-quiet">
         {TABLE_NAME}, as of {plainDate(dayOf(TABLE_DATE))}
       </caption>
-      <thead className="border-b-4 border-royal text-sm text-quiet">
+      <thead className="border-b-2 border-royal text-sm text-quiet">
         <tr>
           <th scope="col" className="py-2 pl-2 text-left font-semibold">
             <abbr title="Position" className="no-underline">Pos</abbr>
@@ -96,7 +97,7 @@ export function LeagueTable() {
           const difference = row.goalsFor - row.goalsAgainst;
           const ours = row.team === "Nkwazi";
           return (
-            <tr key={row.team} className={ours ? "bg-royal font-bold text-white" : "border-b border-line"}>
+            <tr key={row.team} className={ours ? "bg-royal font-bold text-white [&>:first-child]:rounded-l-xl [&>:last-child]:rounded-r-xl" : "border-b border-line transition-colors hover:bg-mist"}>
               <td className="tabular py-2.5 pl-2">{index + 1}</td>
               <th scope="row" className={`px-2 py-2.5 text-left ${ours ? "font-bold" : "font-semibold"}`}>{row.team}</th>
               <td className={cell}>{row.played}</td>
@@ -110,5 +111,6 @@ export function LeagueTable() {
         })}
       </tbody>
     </table>
+    </div>
   );
 }

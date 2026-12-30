@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   // A self-contained server for a container image.
   output: "standalone",
   poweredByHeader: false,
+  // Lets phones on the same home or office network test the dev server. Ignored in production.
+  allowedDevOrigins: ["192.168.*.*", "10.*.*.*"],
   async redirects() {
     return [{ source: "/team/men", destination: "/team", permanent: true }];
   },

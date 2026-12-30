@@ -49,7 +49,7 @@ export default async function ArticlePage({ params }: PageProps<"/news/[slug]">)
           <h1 className="poster mt-3 text-5xl text-royal md:text-7xl">{article.title}</h1>
           <p className="mt-5 max-w-[56ch] text-xl md:text-2xl">{article.summary}</p>
         </header>
-        <div className="relative mt-8 aspect-3/2 overflow-hidden bg-mist md:mt-12 md:aspect-21/9">
+        <div className="relative mt-8 aspect-3/2 overflow-hidden rounded-3xl bg-mist md:mt-12 md:aspect-21/9">
           <ArticlePicture article={article} sizes="(min-width: 1280px) 1216px, 100vw" large />
         </div>
         <div className="grid gap-12 py-10 md:py-14 lg:grid-cols-[minmax(0,38rem)_1fr] lg:gap-20">
