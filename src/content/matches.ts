@@ -37,7 +37,7 @@ export const MATCHES: Match[] = [
   { id: "chirundu-united-away", week: 11, date: "2026-12-06", opponent: "Chirundu United", home: false, score: { nkwazi: 0, opponent: 3 } },
   { id: "mufulira-wanderers-home", week: 12, date: "2026-12-12", time: "15:00", opponent: "Mufulira Wanderers", home: true, venue: HOME_GROUND, score: { nkwazi: 2, opponent: 0 } },
   { id: "green-buffaloes-home", week: 13, date: "2026-12-20", opponent: "Green Buffaloes", home: true, score: { nkwazi: 1, opponent: 1 } },
-  { id: "green-eagles-away", week: 14, date: "2026-12-30", time: "15:00", opponent: "Green Eagles", home: false, venue: "Independence Stadium, Choma" },
+  { id: "green-eagles-away", week: 14, date: "2026-12-30", time: "15:00", opponent: "Green Eagles", home: false, venue: "Independence Stadium, Choma", score: { nkwazi: 1, opponent: 2 } },
   { id: "zesco-united-away", week: 15, date: "2027-01-02", time: "15:00", opponent: "ZESCO United", home: false, provisional: true },
   { id: "red-arrows-home", week: 16, date: "2027-01-09", time: "15:00", opponent: "Red Arrows", home: true, provisional: true },
   { id: "mutondo-stars-away", week: 17, date: "2027-01-17", time: "15:00", opponent: "Mutondo Stars", home: false, provisional: true },

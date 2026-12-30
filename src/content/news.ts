@@ -14,6 +14,20 @@ export type Article = {
 /** Newest first. */
 export const NEWS: Article[] = [
   {
+    slug: "green-eagles-away-report",
+    title: "Beaten late in Choma",
+    summary: "Billy Nthumba’s penalty drew Nkwazi level, but Green Eagles won 2-1 with a 71st-minute goal.",
+    date: "2026-12-30",
+    category: "Report",
+    lettering: "2-1",
+    matchId: "green-eagles-away",
+    body: [
+      "Nkwazi lost 2-1 to Green Eagles at Independence Stadium in week 14 of the MTN Super League.",
+      "Boris Tchatou put Eagles ahead in the 35th minute. Billy Nthumba equalised from the penalty spot in the 57th, before Derrick Bulaya scored the winner in the 71st.",
+      "Nkwazi are seventh in Stream B with 15 points from 14 matches.",
+    ],
+  },
+  {
     slug: "green-eagles-away-preview",
     title: "On the road to Choma",
     summary: "Second-placed Green Eagles are next for Nkwazi, at Independence Stadium on Wednesday 30 December.",

@@ -71,20 +71,17 @@
   html {
     scroll-padding-top: 6rem;
   }
+  /* On phones the header has a second row for the menu. */
+  @media (width < 48rem) {
+    html {
+      scroll-padding-top: 8.5rem;
+    }
+  }
   body {
     overflow-wrap: break-word;
     background: #fff;
     color: var(--color-ink);
     font-family: var(--font-hanken), Arial, sans-serif;
-  }
-  /* Room for the phone tab bar, so it never covers the footer or a focused link. */
-  @media (width < 48rem) {
-    html {
-      scroll-padding-bottom: 5rem;
-    }
-    body {
-      padding-bottom: calc(3.8rem + env(safe-area-inset-bottom));
-    }
   }
   /* Even line breaks in headings, no stranded words in paragraphs, selection in club colours. */
   h1,

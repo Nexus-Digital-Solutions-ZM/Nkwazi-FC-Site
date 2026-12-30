@@ -7,9 +7,9 @@ import { CLUB, CONTACT, SOCIAL } from "@/content/club";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-white/90 text-royal shadow-sm backdrop-blur-md">
-      <div className="shell flex h-18 items-center justify-between">
-        <Link href="/" className="flex items-center gap-3">
+    <header className="sticky top-0 z-40 border-b border-line bg-white/90 text-royal shadow-sm backdrop-blur-md md:border-t-4 md:border-t-leaf">
+      <div className="shell flex flex-wrap items-center justify-between md:h-18 md:flex-nowrap">
+        <Link href="/" className="flex h-16 items-center gap-3 md:h-auto">
           <Crest preload className="h-14 w-auto" />
           <span className="poster text-2xl">
             Nkwazi <span className="sr-only">Football Club, home page</span>
@@ -17,6 +17,8 @@ export function SiteHeader() {
         </Link>
         <SiteNav />
       </div>
+      {/* Sky blue closes the menu underneath; green lines its top. */}
+      <div aria-hidden="true" className="h-1 bg-sky" />
     </header>
   );
 }
@@ -50,7 +52,7 @@ export function SiteFooter() {
   ].filter((item) => !!item);
 
   return (
-    <footer className="relative isolate overflow-hidden bg-navy text-white">
+    <footer className="relative isolate overflow-hidden bg-navy pb-[env(safe-area-inset-bottom)] text-white">
       <Image
         src="/images/eagle-ink.webp"
         alt=""

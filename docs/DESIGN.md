@@ -47,19 +47,19 @@ Defined in `src/app/globals.css`.
 | Flight path | `components/flight-path.tsx` |
 | Kit cards | `components/kit-room.tsx` |
 | Tabs | `components/profile-tabs.tsx`, `components/team-tabs.tsx` |
-| Header menu and phone bar | `components/site-nav.tsx` |
+| Header and menu | `components/site-frame.tsx`, `components/site-nav.tsx` |
 
 ## Accessibility
 
 - Aim for touch targets of at least 44px on main controls.
-- Keep the keyboard focus outline visible and never hidden behind the header or phone bar.
+- Keep the keyboard focus outline visible and never hidden behind the header.
 - Do not rely on colour alone: form badges also carry a letter.
 
 A full accessibility audit has not been done.
 
 ## Screen sizes
 
-- Below 768px: bottom bar, with Club in the header.
+- Below 768px: the menu sits on its own row under the crest, at the top.
 - Below 1024px: the hero photo sits above the fixture and fades into it.
 - From 1024px: angled photo beside the fixture.
 - From 1920px: the base text size grows so the layout scales on large monitors and TVs.
