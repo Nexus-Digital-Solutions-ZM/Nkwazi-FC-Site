@@ -52,13 +52,52 @@
 }
 
 @layer base {
+  /* Big monitors and TVs: every size is in rem, so the whole layout scales up together. */
+  @media (width >= 120rem) {
+    html {
+      font-size: 112.5%;
+    }
+  }
+  @media (width >= 160rem) {
+    html {
+      font-size: 137.5%;
+    }
+  }
+  @media (width >= 240rem) {
+    html {
+      font-size: 175%;
+    }
+  }
   html {
     scroll-padding-top: 6rem;
   }
   body {
+    overflow-wrap: break-word;
     background: #fff;
     color: var(--color-ink);
     font-family: var(--font-hanken), Arial, sans-serif;
+  }
+  /* Room for the phone tab bar, so it never covers the footer or a focused link. */
+  @media (width < 48rem) {
+    html {
+      scroll-padding-bottom: 5rem;
+    }
+    body {
+      padding-bottom: calc(3.8rem + env(safe-area-inset-bottom));
+    }
+  }
+  /* Even line breaks in headings, no stranded words in paragraphs, selection in club colours. */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-leaf);
+    color: #fff;
   }
   :focus-visible {
     outline: 3px solid var(--color-sky);
@@ -73,7 +112,18 @@
   }
 }
 
+/* Opening a tab fades its panel in, so the change is easy to see. */
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  [role="tabpanel"]:not([hidden]) {
+    animation: panel-in 0.25s ease-out;
+  }
   .sash-drop > * {
     animation: sash-drop 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
   }

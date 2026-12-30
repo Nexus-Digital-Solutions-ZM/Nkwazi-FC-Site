@@ -2,8 +2,11 @@ import { cacheLife } from "next/cache";
 import Image from "next/image";
 import Link from "next/link";
 
-import { ButtonAnchor, ButtonLink, PosterTitle, Sash, SectionTitle } from "@/components/brand";
+import { ButtonAnchor, ButtonLink, Sash, SectionTitle } from "@/components/brand";
 import { LeagueTable, MatchList, OutcomeBadge } from "@/components/matches";
+import { FlightPath } from "@/components/flight-path";
+import { KitRoom } from "@/components/kit-room";
+import { MATCHES } from "@/content/matches";
 import { ArticleRow, LeadArticle } from "@/components/news";
 import { NextMatchPoster } from "@/components/next-match";
 import { PARTNERS } from "@/content/club";
@@ -12,7 +15,7 @@ import { SQUAD } from "@/content/squad";
 import { TABLE, TABLE_NAME } from "@/content/table";
 import { seasonCalendarUrl } from "@/lib/calendar";
 import { shortDate } from "@/lib/dates";
-import { form, kickOff, played, sides, upcoming } from "@/lib/matches";
+import { form, kickOff, outcome, played, sides, upcoming } from "@/lib/matches";
 import { playerHref, slugOf } from "@/lib/people";
 
 const ordinal = (position: number) => `${position}${["th", "st", "nd", "rd"][position] ?? "th"}`;
@@ -42,12 +45,44 @@ function SeasonFacts({ now }: { now: Date }) {
             ))}
           </p>
         </div>
-        <Link href="/matches#table" className={`${block} group`}>
+        <Link href="/table" className={`${block} group`}>
           <span className="block font-semibold text-quiet">League position</span>
           <span className="mt-2 flex items-baseline gap-3 text-xl font-bold group-hover:underline">
             <span className="poster text-3xl text-royal">{ordinal(position)}</span> in {TABLE_NAME}
           </span>
         </Link>
+      </div>
+    </section>
+  );
+}
+
+/** Every league match in date order, with the running points total once it has a result. */
+function flightLegs(now: Date) {
+  let total = 0;
+  return MATCHES.map((match) => {
+    const { home, away, score } = sides(match);
+    const result = outcome(match);
+    const counted = result && kickOff(match) <= now;
+    if (counted) total += result === "W" ? 3 : result === "D" ? 1 : 0;
+    return {
+      id: match.id,
+      date: shortDate(kickOff(match)),
+      label: `${home} ${score ?? "v"} ${away}`,
+      total: counted ? total : undefined,
+      outcome: result ?? undefined,
+    };
+  });
+}
+
+function FlightSection({ now }: { now: Date }) {
+  return (
+    <section className="bg-royal text-white">
+      <div className="shell py-12 md:py-24">
+        <SectionTitle solid="High" outline="flying" className="text-white" />
+        <p className="mb-8 max-w-[52ch] text-lg text-white/90">
+          Our league season, match by match. The line climbs with every point. Tap a match to fly there.
+        </p>
+        <FlightPath legs={flightLegs(now)} />
       </div>
     </section>
   );
@@ -68,7 +103,7 @@ function SquadBand() {
         </div>
       </div>
       <Sash className="absolute inset-y-0 right-[34%] hidden w-20 origin-bottom -skew-x-[18deg] lg:flex" />
-      <div className="shell py-16 md:py-20">
+      <div className="shell py-12 md:py-24">
         <div className="lg:w-[52%]">
           <SectionTitle solid="The" outline="squad" className="text-white" />
           <ul className="grid grid-cols-2 gap-x-6 sm:grid-cols-3">
@@ -85,48 +120,6 @@ function SquadBand() {
             See the full squad
           </ButtonLink>
         </div>
-      </div>
-    </section>
-  );
-}
-
-const JERSEYS = ["blue", "white", "green"] as const;
-
-/** Phones have no hover, so they show the front and the back side by side. */
-function Kits() {
-  const side = "w-full transition-opacity duration-300 motion-reduce:transition-none";
-  return (
-    <section className="bg-mist">
-      <div className="shell py-16 md:py-24">
-        <h2 className="poster text-5xl text-royal lg:text-7xl">
-          <PosterTitle solid="Wear the" outline="wings" />
-        </h2>
-        <p className="mt-5 max-w-[56ch] text-lg">
-          Blue, white and green, made by Jumbe Sports. Every jersey carries the sash and a fish eagle on the front, and the
-          words Service, Honour, Pride on the back.
-        </p>
-        <ul className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
-          {JERSEYS.map((colour) => (
-            <li key={colour} className="group relative grid grid-cols-2 gap-4 md:block">
-              <Image
-                src={`/images/jersey-${colour}-front.webp`}
-                alt={`The ${colour} Nkwazi jersey from the front`}
-                width={700}
-                height={900}
-                sizes="(min-width: 768px) 380px, 45vw"
-                className={`${side} md:group-hover:opacity-0`}
-              />
-              <Image
-                src={`/images/jersey-${colour}-back.webp`}
-                alt={`The ${colour} Nkwazi jersey from the back`}
-                width={700}
-                height={900}
-                sizes="(min-width: 768px) 380px, 45vw"
-                className={`${side} md:absolute md:inset-0 md:opacity-0 md:group-hover:opacity-100`}
-              />
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );
@@ -166,9 +159,8 @@ export default async function HomePage() {
   return (
     <>
       <NextMatchPoster match={next} now={now} />
-      <SeasonFacts now={now} />
 
-      <section className="shell py-16 md:py-24">
+      <section className="shell py-12 md:py-24">
         <SectionTitle solid="Latest" outline="news" link={{ href: "/news", label: "All news" }} />
         <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
           <LeadArticle article={lead} />
@@ -180,8 +172,14 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <div className="border-t border-line">
+        <SeasonFacts now={now} />
+      </div>
+
+      <FlightSection now={now} />
+
       <section className="bg-mist">
-        <div className="shell grid gap-14 py-16 md:py-24 lg:grid-cols-2 lg:gap-16">
+        <div className="shell grid gap-12 py-12 md:py-24 lg:grid-cols-2 lg:gap-16">
           {later.length > 0 && (
             <div>
               <SectionTitle solid="Coming" outline="up" link={{ href: "/matches", label: "All matches" }} />
@@ -192,14 +190,14 @@ export default async function HomePage() {
             </div>
           )}
           <div>
-            <SectionTitle solid="League" outline="table" />
+            <SectionTitle solid="League" outline="table" link={{ href: "/table", label: "Full table" }} />
             <LeagueTable />
           </div>
         </div>
       </section>
 
       <SquadBand />
-      <Kits />
+      <KitRoom />
       <Partners />
     </>
   );

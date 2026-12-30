@@ -126,7 +126,7 @@ function Scoreboard({ match, now }: { match: Match; now: Date }) {
             <Countdown to={start.toISOString()} />
           </div>
         )}
-        <div className="mt-8 flex flex-wrap gap-3">
+        <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap">
           {!over && match.ticketUrl && (
             <ButtonAnchor look="light" href={match.ticketUrl}>
               Get tickets

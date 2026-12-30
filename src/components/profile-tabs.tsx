@@ -21,7 +21,7 @@ export function ProfileTabs({ name, panels }: { name: string; panels: Record<str
   return (
     <>
       <div className="border-b border-line">
-        <div role="tablist" aria-label={`About ${name}`} onKeyDown={moveWithKeys} className="shell flex gap-8">
+        <div role="tablist" aria-label={`About ${name}`} onKeyDown={moveWithKeys} className="shell flex gap-2 overflow-x-auto py-3">
           {tabs.map((tab) => (
             <button
               key={tab}
@@ -32,7 +32,7 @@ export function ProfileTabs({ name, panels }: { name: string; panels: Record<str
               aria-selected={tab === current}
               tabIndex={tab === current ? 0 : -1}
               onClick={() => setCurrent(tab)}
-              className="poster cursor-pointer border-b-4 border-transparent py-4 text-xl text-quiet hover:border-sky focus-visible:-outline-offset-3 aria-selected:border-leaf aria-selected:text-royal"
+              className="poster min-h-11 cursor-pointer rounded-full px-4 py-2 text-lg text-quiet transition hover:bg-mist focus-visible:-outline-offset-3 active:scale-95 aria-selected:bg-royal aria-selected:text-white sm:px-5 sm:text-xl"
             >
               {tab}
             </button>

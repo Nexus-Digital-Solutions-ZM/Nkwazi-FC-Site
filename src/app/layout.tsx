@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk, Kanit } from "next/font/google";
 
 import { SiteFooter, SiteHeader } from "@/components/site-frame";
+import { TabBar } from "@/components/site-nav";
 import { CLUB, SITE_URL } from "@/content/club";
 
 import "./globals.css";
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#0a2a9c" };
+export const viewport: Viewport = { themeColor: "#0a2a9c", viewportFit: "cover" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
+        <TabBar />
       </body>
     </html>
   );

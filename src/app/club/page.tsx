@@ -40,7 +40,7 @@ export default function ClubPage() {
             dressing room.
           </p>
         </div>
-        <div className="relative aspect-3/2 self-start overflow-hidden bg-mist">
+        <div className="relative aspect-3/2 self-start overflow-hidden rounded-3xl bg-mist">
           <Image
             src="/images/team-bus.jpg"
             alt="The navy team bus with a white fish eagle, the club name and the crest on its side"

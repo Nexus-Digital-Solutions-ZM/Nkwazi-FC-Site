@@ -75,7 +75,7 @@ type CardProps = { href: string; name: string; detail?: string; number?: number;
 function Card({ href, name, detail, number, children }: CardProps) {
   return (
     <li>
-      <Link href={href} className="group flex h-full flex-col overflow-hidden bg-royal text-white">
+      <Link href={href} className="group flex h-full flex-col overflow-hidden rounded-2xl bg-royal text-white transition duration-200 hover:-translate-y-1 hover:shadow-xl active:scale-[0.98] motion-reduce:transform-none">
         <div className="relative isolate overflow-hidden">
           <span aria-hidden className="absolute inset-y-0 right-[16%] -z-10 w-[22%] origin-bottom -skew-x-[18deg] bg-sky/20" />
           {children}

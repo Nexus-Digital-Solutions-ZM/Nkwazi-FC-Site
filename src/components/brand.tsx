@@ -59,7 +59,7 @@ export function SectionTitle({
         <PosterTitle solid={solid} outline={outline} />
       </h2>
       {link && (
-        <Link href={link.href} className="font-semibold underline decoration-2 underline-offset-4 hover:decoration-leaf">
+        <Link href={link.href} className="inline-flex min-h-11 items-center font-semibold underline decoration-2 underline-offset-4 hover:decoration-leaf">
           {link.label}
         </Link>
       )}
@@ -74,7 +74,7 @@ const BUTTONS = {
 };
 
 const buttonClass = (look: keyof typeof BUTTONS) =>
-  `inline-flex min-h-12 items-center justify-center px-6 py-2.5 text-center font-bold transition-colors ${BUTTONS[look]}`;
+  `inline-flex min-h-12 items-center justify-center rounded-full px-6 py-2.5 text-center font-bold transition duration-200 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-[0.97] motion-reduce:transform-none ${BUTTONS[look]}`;
 
 /** For pages of this site. */
 export function ButtonLink({ look, className = "", ...props }: ComponentProps<typeof Link> & { look: keyof typeof BUTTONS }) {

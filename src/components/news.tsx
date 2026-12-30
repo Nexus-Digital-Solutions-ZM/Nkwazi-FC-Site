@@ -14,7 +14,7 @@ export function ArticlePicture({ article, sizes, large = false }: { article: Art
         alt={article.image.alt}
         fill
         sizes={sizes}
-        className={`object-cover ${article.image.height > article.image.width ? "object-[50%_12%]" : ""}`}
+        className={`object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none ${article.image.height > article.image.width ? "object-[50%_12%]" : ""}`}
       />
     );
   }
@@ -37,7 +37,7 @@ export function ArticleMeta({ article }: { article: Article }) {
 export function LeadArticle({ article }: { article: Article }) {
   return (
     <article className="group relative">
-      <div className="relative aspect-3/2 overflow-hidden bg-mist">
+      <div className="relative aspect-3/2 overflow-hidden rounded-3xl bg-mist">
         <ArticlePicture article={article} sizes="(min-width: 1024px) 720px, 100vw" large />
       </div>
       <div className="mt-5">
@@ -56,7 +56,7 @@ export function LeadArticle({ article }: { article: Article }) {
 export function ArticleRow({ article }: { article: Article }) {
   return (
     <article className="group relative grid grid-cols-[7.5rem_1fr] gap-4 border-b border-line py-5 first:pt-0 last:border-0 sm:grid-cols-[11rem_1fr] sm:gap-6">
-      <div className="relative aspect-4/3 self-start overflow-hidden bg-mist">
+      <div className="relative aspect-4/3 self-start overflow-hidden rounded-2xl bg-mist">
         <ArticlePicture article={article} sizes="176px" />
       </div>
       <div>
