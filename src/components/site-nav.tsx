@@ -12,8 +12,6 @@ const LINKS = [
   { href: "/news", label: "News" },
   { href: "/club", label: "Club" },
 ];
-const CLUB_LINK = LINKS.slice(5);
-const TAB_LINKS = LINKS.slice(0, 5);
 
 type LinkListProps = { links: typeof LINKS; path?: string; className: string };
 
@@ -43,28 +41,19 @@ function Links(props: Omit<LinkListProps, "path">) {
   );
 }
 
-const PILL = "poster block rounded-full py-2 transition-colors hover:bg-mist aria-[current=page]:bg-royal aria-[current=page]:text-white";
+/* White on the royal band on phones, royal on white from tablets up. */
+const PILL =
+  "poster block rounded-full py-2 transition-colors hover:bg-white/15 aria-[current=page]:bg-white aria-[current=page]:text-royal md:hover:bg-mist md:aria-[current=page]:bg-royal md:aria-[current=page]:text-white";
 
-/** In the header: every section on wide screens, and on phones the one the bottom bar leaves out. */
+/** In the header: beside the crest on wide screens, on its own row under it on phones. */
 export function SiteNav() {
   return (
-    <nav aria-label="Main">
-      <ul className="hidden items-center gap-1 md:flex lg:gap-2">
-        <Links links={LINKS} className={`${PILL} px-2.5 text-lg lg:px-4 lg:text-xl`} />
-      </ul>
-      <ul className="md:hidden">
-        <Links links={CLUB_LINK} className={`${PILL} border-2 border-royal px-5 text-lg`} />
-      </ul>
-    </nav>
-  );
-}
-
-/** Phones: the main sections stay within reach of a thumb. */
-export function TabBar() {
-  return (
-    <nav aria-label="Sections" className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] text-royal md:hidden">
-      <ul className="grid grid-cols-5 gap-1 px-1 py-2">
-        <Links links={TAB_LINKS} className={`${PILL} grid min-h-11 place-items-center whitespace-nowrap text-[clamp(0.7rem,3.5vw,1rem)]`} />
+    <nav aria-label="Main" className="-mx-5 w-[calc(100%+2.5rem)] bg-royal px-5 py-1.5 text-white border-t-4 border-leaf md:mx-0 md:w-auto md:border-t-0 md:bg-transparent md:p-0 md:text-royal">
+      <ul className="-mx-2 flex flex-wrap items-center justify-between md:mx-0 md:flex-nowrap md:gap-1 lg:gap-2">
+        <Links
+          links={LINKS}
+          className={`${PILL} grid min-h-11 place-items-center whitespace-nowrap px-1.5 text-[clamp(0.7rem,3.4vw,1rem)] md:px-2.5 md:text-lg lg:px-4 lg:text-xl`}
+        />
       </ul>
     </nav>
   );

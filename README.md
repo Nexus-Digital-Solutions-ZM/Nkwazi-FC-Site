@@ -67,7 +67,7 @@ A match leaves "next match" two hours after kick-off even if nobody has entered 
 | Home page hero photo | `src/components/next-match.tsx` |
 | Kit colours and images | `src/components/kit-room.tsx` |
 | Club history | `src/app/club/page.tsx` |
-| Menu and phone bottom bar | `src/components/site-nav.tsx` (the first five links form the bar) |
+| Menu (same links on all screens) | `src/components/site-nav.tsx` |
 | Footer links | `src/components/site-frame.tsx` |
 | Sitemap page list | `src/app/sitemap.ts` |
 

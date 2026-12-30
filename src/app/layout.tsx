@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk, Kanit } from "next/font/google";
 
 import { SiteFooter, SiteHeader } from "@/components/site-frame";
-import { TabBar } from "@/components/site-nav";
 import { CLUB, SITE_URL } from "@/content/club";
 
 import "./globals.css";
@@ -34,7 +33,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
-        <TabBar />
       </body>
     </html>
   );

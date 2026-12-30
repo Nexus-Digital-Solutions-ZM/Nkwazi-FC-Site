@@ -5,7 +5,7 @@
 ### Added
 - League table page at `/table`.
 - Fixtures and Results tabs on the Matches page.
-- Bottom navigation bar on phones.
+- Phone menu at the top of the page, with the same six links as on wide screens.
 - Season flight path on the home page.
 - Turning kit cards, in place of the previous hover swap.
 - Branded error page.
