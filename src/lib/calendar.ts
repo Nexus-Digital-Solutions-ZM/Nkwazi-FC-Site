@@ -4,7 +4,7 @@ import { kickOff, sides } from "@/lib/matches";
 
 const MATCH_MINUTES = 120;
 /** Raise this when dates change, so that calendars accept the update. */
-const LAST_CHANGED = "20261229T120000Z";
+const LAST_CHANGED = "20261231T120000Z";
 
 const stamp = (date: Date) => date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
 const escapeText = (text: string) => text.replace(/([\\;,])/g, "\\$1").replace(/\n/g, "\\n");
